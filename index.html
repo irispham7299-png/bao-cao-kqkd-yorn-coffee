@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo KQKD 2026 — Yorn Coffee</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3954'/%3E%3Cellipse cx='32' cy='32' rx='11' ry='20' fill='%23FFFFFF'/%3E%3Cpath d='M32 15 C28 26,36 38,32 49' stroke='%230B3954' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Yorn Coffee Brand Palette (#0B3954 Deep Navy) — Light Mode default */
+    .yorn-app {
+      --y-brand: #0B3954;
+      --y-brand-mid: #165173;
+      --y-brand-soft: #2B7199;
+      --y-brand-fg: #FFFFFF;
+      --y-bg: #EBF2F7;
+      --y-bg-grad: linear-gradient(180deg, #DFECF4 0%, #EDF3F7 36%, #F3F7FA 100%);
+      --y-card: #FFFFFF;
+      --y-surface: #F2F7FA;
+      --y-surface-strong: #E4EFF6;
+      --y-border: #C9DCE8;
+      --y-divider: #DFECF3;
+      --y-fg: #0A2536;
+      --y-muted: #4B697C;
+      --y-success: #15734E;
+      --y-success-bg: #E6F5EE;
+      --y-warning: #C95B3C;
+      --y-warning-bg: #FCEEE9;
+      --y-error: #C23B3B;
+      --y-c1: #0B3954;
+      --y-c2: #3A7EA5;
+      --y-c3: #1B876A;
+      --y-c4: #D96B52;
+      --y-c5: #7EAAC4;
+      --y-shadow: 0 2px 12px rgba(11, 57, 84, 0.06);
+    }
+
+    /* Yorn Coffee Brand Palette — Dark Mode */
+    .yorn-app[data-theme="dark"] {
+      --y-brand: #0B3954;
+      --y-brand-mid: #18587D;
+      --y-brand-soft: #4EA3D1;
+      --y-brand-fg: #FFFFFF;
+      --y-bg: #071925;
+      --y-bg-grad: linear-gradient(180deg, #061520 0%, #091E2D 45%, #071824 100%);
+      --y-card: #0D2738;
+      --y-surface: #123348;
+      --y-surface-strong: #173F59;
+      --y-border: #204C68;
+      --y-divider: #183C54;
+      --y-fg: #EDF5FA;
+      --y-muted: #93B5C9;
+      --y-success: #45C491;
+      --y-success-bg: rgba(69, 196, 145, 0.14);
+      --y-warning: #F08B6E;
+      --y-warning-bg: rgba(240, 139, 110, 0.14);
+      --y-error: #F26E6E;
+      --y-c1: #3E98C9;
+      --y-c2: #76B8DE;
+      --y-c3: #3DC497;
+      --y-c4: #EB856C;
+      --y-c5: #A7D0E8;
+      --y-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .yorn-app {
+      background: var(--y-bg-grad);
+      color: var(--y-fg);
+      min-height: 100%;
+    }
+    .y-card {
+      background-color: var(--y-card);
+      border: 1px solid var(--y-border);
+      box-shadow: var(--y-shadow);
+    }
+    .y-hero {
+      background: linear-gradient(135deg, #082B40 0%, #0B3954 55%, #165173 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 28px rgba(11, 57, 84, 0.22);
+    }
+    .y-surface { background-color: var(--y-surface); }
+    .y-surface-strong { background-color: var(--y-surface-strong); }
+    .y-border { border-color: var(--y-border); }
+    .y-divider > :not([hidden]) ~ :not([hidden]) { border-top-color: var(--y-divider); }
+    .y-muted { color: var(--y-muted); }
+    .y-brand-text { color: var(--y-brand-soft); }
+    .yorn-app[data-theme="light"] .y-brand-text { color: var(--y-brand); }
+
+    .tab-btn {
+      background-color: var(--y-card);
+      color: var(--y-muted);
+      border: 1px solid var(--y-border);
+      transition: all 150ms ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--y-brand-soft);
+      color: var(--y-fg);
+    }
+    .tab-btn[data-active="true"] {
+      background-color: var(--y-brand);
+      color: var(--y-brand-fg);
+      border-color: var(--y-brand);
+      box-shadow: 0 4px 12px rgba(11, 57, 84, 0.24);
+    }
+    .yorn-app[data-theme="dark"] .tab-btn[data-active="true"] {
+      background-color: var(--y-brand-mid);
+      border-color: var(--y-brand-soft);
+    }
+
+    .pill-btn {
+      color: rgba(255, 255, 255, 0.78);
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { color: #FFFFFF; }
+    .pill-btn[data-active="true"] {
+      background-color: #FFFFFF;
+      color: #0B3954;
+      font-weight: 700;
+    }
+
+    .y-range { accent-color: #0B3954; }
+    .yorn-app[data-theme="dark"] .y-range { accent-color: #4EA3D1; }
+
+    .tooltip-box {
+      pointer-events: none;
+      transition: opacity 100ms ease;
+      background-color: var(--y-card);
+      border: 1px solid var(--y-border);
+      color: var(--y-fg);
+      box-shadow: 0 10px 28px rgba(11, 57, 84, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased text-sm leading-relaxed">
+  <div id="yorn-root" class="yorn-app" data-theme="light">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+      <!-- Brand Hero Header -->
+      <header class="y-hero rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <!-- Yorn Coffee 3-Beans Emblem -->
+            <div class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 flex items-center justify-center shadow-md">
+              <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-10 sm:h-10" aria-label="Yorn Coffee Logo">
+                <!-- Left bean -->
+                <g transform="translate(18 35) rotate(-32)">
+                  <ellipse cx="0" cy="0" rx="7.5" ry="13.5" fill="#0B3954"/>
+                  <path d="M0 -11 C-2.2 -4, 2.2 4, 0 11" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+                <!-- Center bean -->
+                <g transform="translate(32 28)">
+                  <ellipse cx="0" cy="0" rx="7.8" ry="14.5" fill="#0B3954"/>
+                  <path d="M0 -12 C-2.4 -4, 2.4 4, 0 12" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+                <!-- Right bean -->
+                <g transform="translate(46 35) rotate(32)">
+                  <ellipse cx="0" cy="0" rx="7.5" ry="13.5" fill="#0B3954"/>
+                  <path d="M0 -11 C-2.2 -4, 2.2 4, 0 11" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wider bg-white text-[#0B3954]">
+                  YORN COFFEE
+                </span>
+                <span class="text-xs text-white/80">Kỳ dữ liệu: 01/01/2026 – 30/11/2026 (chưa gồm T12)</span>
+              </div>
+              <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white">
+                Báo cáo Kết quả Hoạt động Kinh doanh Năm 2026
+              </h1>
+              <p class="text-xs text-white/75">
+                Hộ kinh doanh Yorn Coffee · MST: <span class="font-mono text-white">087195004340</span> · 125/38 Đường 304, P. Thạnh Mỹ Tây, TP. HCM
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick KPI Scope Toggle -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex rounded-xl p-1 bg-white/10 border border-white/20 text-xs backdrop-blur-sm">
+              <button id="scope-sales" class="pill-btn px-3 py-1.5 rounded-lg font-medium" data-active="true" onclick="setGlobalScope('sales')">
+                Bán hàng (T6–T11)
+              </button>
+              <button id="scope-year" class="pill-btn px-3 py-1.5 rounded-lg font-medium" data-active="false" onclick="setGlobalScope('year')">
+                Lũy kế cả năm (T1–T11)
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 4 Hero KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-c1);">
+          <div class="flex items-center justify-between text-xs y-muted">
+            <span class="font-semibold uppercase tracking-wide">Tổng Doanh thu</span>
+            <span id="kpi-rev-badge" class="px-2 py-0.5 rounded-full y-surface border y-border font-medium" style="color: var(--y-fg);">6 tháng bán</span>
+          </div>
+          <div id="kpi-rev-val" class="text-2xl font-bold tabular-nums">26.562.729 đ</div>
+          <div id="kpi-rev-sub" class="text-xs y-muted flex flex-wrap gap-x-2">
+            <span>TB 4.427.122 đ/tháng</span>
+            <span>·</span>
+            <span>155.338 đ/ngày (171 ngày)</span>
+          </div>
+        </div>
+
+        <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-c2);">
+          <div class="flex items-center justify-between text-xs y-muted">
+            <span id="kpi-cost-label" class="font-semibold uppercase tracking-wide">Chi phí bán hàng (T6–T11)</span>
+            <span id="kpi-cost-badge" class="px-2 py-0.5 rounded-full font-semibold" style="background: var(--y-warning-bg); color: var(--y-warning);">77,2% DT</span>
+          </div>
+          <div id="kpi-cost-val" class="text-2xl font-bold tabular-nums">20.497.961 đ</div>
+          <div id="kpi-cost-sub" class="text-xs y-muted">
+            Cả năm T1–T11: 26.053.461 đ (chuẩn bị T1–T5: 5.555.500 đ)
+          </div>
+        </div>
+
+        <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-success);">
+          <div class="flex items-center justify-between text-xs y-muted">
+            <span id="kpi-net-label" class="font-semibold uppercase tracking-wide">Lợi nhuận ròng (T6–T11)</span>
+            <span id="kpi-net-badge" class="px-2 py-0.5 rounded-full font-semibold" style="background: var(--y-success-bg); color: var(--y-success);">Biên 22,8%</span>
+          </div>
+          <div id="kpi-net-val" class="text-2xl font-bold tabular-nums" style="color: var(--y-success);">+6.064.768 đ</div>
+          <div id="kpi-net-sub" class="text-xs y-muted">
+            Riêng T11 đạt đỉnh: DT 5,73 tr · LN +1.921.237 đ (33,5%)
+          </div>
+        </div>
+
+        <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-c3);">
+          <div class="flex items-center justify-between text-xs y-muted">
+            <span class="font-semibold uppercase tracking-wide">Dòng tiền ròng T1–T11</span>
+            <span class="px-2 py-0.5 rounded-full font-semibold" style="background: var(--y-success-bg); color: var(--y-success);">Đã hòa vốn</span>
+          </div>
+          <div class="text-2xl font-bold tabular-nums" style="color: var(--y-success);">+509.268 đ</div>
+          <div class="text-xs y-muted">
+            Bù đủ 5.555.500 đ vốn đầu năm & dương lũy kế từ T11
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+        <button class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-tab="overview" data-active="true" onclick="switchTab('overview')">
+          1. Tổng quan KQKD
+        </button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-tab="revenue" data-active="false" onclick="switchTab('revenue')">
+          2. Doanh thu & Sản phẩm
+        </button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-tab="expenses" data-active="false" onclick="switchTab('expenses')">
+          3. Chi phí & Lương NV
+        </button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-tab="customers" data-active="false" onclick="switchTab('customers')">
+          4. Khách hàng
+        </button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold" data-tab="insights" data-active="false" onclick="switchTab('insights')">
+          5. Nhận xét & Mô phỏng T12
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <main id="panel-overview" class="space-y-5">
+        <!-- Chart -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Diễn biến Doanh thu, Chi phí & Dòng tiền lũy kế theo tháng</h2>
+              <p class="text-xs y-muted">Di chuột vào từng tháng để xem chi tiết số tiền, biên lợi nhuận và dòng tiền lũy kế</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background: var(--y-c1)"></span>Doanh thu</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background: var(--y-c2)"></span>Chi phí</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full" style="background: var(--y-success)"></span>Lũy kế Thu − Chi</span>
+            </div>
+          </div>
+          <div class="relative w-full">
+            <canvas id="chart-overview" class="w-full block" style="height: 320px;"></canvas>
+            <div id="tip-overview" class="tooltip-box hidden fixed z-50 rounded-xl p-3 text-xs max-w-xs"></div>
+          </div>
+        </div>
+
+        <!-- Quarterly P&L -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <h2 class="text-base font-bold">I. Báo cáo KQKD theo Quý & Giai đoạn 2026</h2>
+            <span class="text-xs y-muted">ĐVT: VNĐ · Quý 4* gồm T10–T11</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[780px]">
+              <thead>
+                <tr class="text-white text-right" style="background-color: var(--y-brand);">
+                  <th class="text-left py-2.5 px-3 font-semibold rounded-tl-lg">Chỉ tiêu</th>
+                  <th class="py-2.5 px-2 font-semibold">Quý 1<br><span class="text-xs font-normal text-white/75">(T1–T3)</span></th>
+                  <th class="py-2.5 px-2 font-semibold">Quý 2<br><span class="text-xs font-normal text-white/75">(T4–T6)</span></th>
+                  <th class="py-2.5 px-2 font-semibold">Quý 3<br><span class="text-xs font-normal text-white/75">(T7–T9)</span></th>
+                  <th class="py-2.5 px-2 font-semibold">Quý 4*<br><span class="text-xs font-normal text-white/75">(T10–T11)</span></th>
+                  <th class="py-2.5 px-2 font-semibold">Chuẩn bị<br><span class="text-xs font-normal text-white/75">(T1–T5)</span></th>
+                  <th class="py-2.5 px-2 font-semibold">Bán hàng<br><span class="text-xs font-normal text-white/75">(T6–T11)</span></th>
+                  <th class="py-2.5 px-2 font-semibold">Lũy kế<br><span class="text-xs font-normal text-white/75">(T1–T11)</span></th>
+                  <th class="py-2.5 px-3 font-semibold rounded-tr-lg">%/DT<br><span class="text-xs font-normal text-white/75">(T6–T11)</span></th>
+                </tr>
+              </thead>
+              <tbody id="tbody-quarterly" class="tabular-nums divide-y y-divider"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Monthly Breakdown -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h2 class="text-base font-bold">II. Bảng theo dõi KQKD chi tiết từng tháng (T1–T11/2026)</h2>
+            <span class="text-xs y-muted">789 dòng giao dịch bán hàng · 171 ngày bán</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[840px]">
+              <thead>
+                <tr class="text-white text-right" style="background-color: var(--y-brand);">
+                  <th class="text-left py-2.5 px-3 font-semibold rounded-tl-lg">Tháng</th>
+                  <th class="py-2.5 px-2 font-semibold">Ngày bán</th>
+                  <th class="py-2.5 px-2 font-semibold">Dòng GD</th>
+                  <th class="py-2.5 px-2 font-semibold">Chuyển khoản</th>
+                  <th class="py-2.5 px-2 font-semibold">Tiền mặt</th>
+                  <th class="py-2.5 px-2 font-semibold">Tổng DT</th>
+                  <th class="py-2.5 px-2 font-semibold">DT/Ngày</th>
+                  <th class="py-2.5 px-2 font-semibold">Tổng Chi phí</th>
+                  <th class="py-2.5 px-2 font-semibold">Thu − Chi</th>
+                  <th class="py-2.5 px-2 font-semibold">Biên LN</th>
+                  <th class="py-2.5 px-3 font-semibold rounded-tr-lg">Lũy kế</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-monthly" class="tabular-nums divide-y y-divider"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== TAB 2: REVENUE & PRODUCTS ==================== -->
+      <main id="panel-revenue" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 y-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">Doanh thu theo Kênh bán hàng (T6–T11)</h2>
+                <p class="text-xs y-muted">Kênh Grab bùng nổ trong T11 đạt 1.354.000 đ (23,6% DT tháng)</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background: var(--y-c1)"></span>Offline</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background: var(--y-c3)"></span>Grab</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background: var(--y-c4)"></span>Shopee</span>
+              </div>
+            </div>
+            <div class="relative w-full">
+              <canvas id="chart-channels" class="w-full block" style="height: 270px;"></canvas>
+              <div id="tip-channels" class="tooltip-box hidden fixed z-50 rounded-xl p-3 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div class="y-card rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-bold">Hình thức thanh toán (T6–T11)</h3>
+              <div class="flex items-center gap-4">
+                <canvas id="chart-payment" width="120" height="120" class="shrink-0"></canvas>
+                <div class="space-y-2 text-xs flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--y-c1)"></span>Chuyển khoản</span>
+                    <span class="font-semibold tabular-nums">67,2%</span>
+                  </div>
+                  <div class="y-muted pl-4 tabular-nums">17.852.000 đ</div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--y-c5)"></span>Tiền mặt</span>
+                    <span class="font-semibold tabular-nums">32,8%</span>
+                  </div>
+                  <div class="y-muted pl-4 tabular-nums">8.710.729 đ</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="y-card rounded-2xl p-4 space-y-2.5">
+              <h3 class="text-sm font-bold">Thống kê Size ly (789 dòng GD)</h3>
+              <div id="size-bars" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Channel Monthly Table -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-bold">Cơ cấu Doanh thu theo Kênh & Thanh toán từng tháng (VNĐ)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[680px]">
+              <thead>
+                <tr class="text-white text-right" style="background-color: var(--y-brand);">
+                  <th class="text-left py-2.5 px-3 font-semibold rounded-tl-lg">Hạng mục</th>
+                  <th class="py-2.5 px-2">T6</th>
+                  <th class="py-2.5 px-2">T7</th>
+                  <th class="py-2.5 px-2">T8</th>
+                  <th class="py-2.5 px-2">T9</th>
+                  <th class="py-2.5 px-2">T10</th>
+                  <th class="py-2.5 px-2">T11</th>
+                  <th class="py-2.5 px-2 font-semibold">Tổng T6–T11</th>
+                  <th class="py-2.5 px-3 font-semibold rounded-tr-lg">Tỷ trọng</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-channels" class="tabular-nums divide-y y-divider"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Top 20 Products -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Top 20 Sản phẩm đóng góp Doanh thu cao nhất (T6–T11)</h2>
+              <p class="text-xs y-muted">Tổng Top 20 đạt 22.075.729 đ (83,1% tổng DT) · Cà phê sữa đá + Nước mát chiếm 50,2%</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="search-products" type="text" placeholder="Tìm sản phẩm..." oninput="renderProductsTable()" class="px-3 py-1.5 rounded-lg text-xs y-surface border y-border focus:outline-none w-44 sm:w-52" style="color: var(--y-fg);" />
+              <select id="sort-products" onchange="renderProductsTable()" class="px-2.5 py-1.5 rounded-lg text-xs y-surface border y-border focus:outline-none" style="color: var(--y-fg);">
+                <option value="rev">Sắp xếp: Doanh thu</option>
+                <option value="orders">Sắp xếp: Lượt bán</option>
+                <option value="qty">Sắp xếp: Số lượng</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[660px]">
+              <thead>
+                <tr class="text-white text-right" style="background-color: var(--y-brand);">
+                  <th class="text-left py-2.5 px-3 font-semibold w-10 rounded-tl-lg">#</th>
+                  <th class="text-left py-2.5 px-2 font-semibold">Sản phẩm</th>
+                  <th class="py-2.5 px-2 font-semibold">Số lượt bán</th>
+                  <th class="py-2.5 px-2 font-semibold">Tổng SL</th>
+                  <th class="py-2.5 px-2 font-semibold">Doanh thu</th>
+                  <th class="py-2.5 px-2 font-semibold w-36">Tỷ trọng DT</th>
+                  <th class="py-2.5 px-3 font-semibold rounded-tr-lg">Đơn giá BQ</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-products" class="tabular-nums divide-y y-divider"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== TAB 3: EXPENSES & SALARY ==================== -->
+      <main id="panel-expenses" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 y-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h2 class="text-base font-bold">Cơ cấu Chi phí cả năm (T1–T11)</h2>
+              <p class="text-xs y-muted">Tổng chi phí 26.053.461 đ (87 khoản chi)</p>
+            </div>
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-5">
+              <canvas id="chart-cost-donut" width="180" height="180" class="shrink-0"></canvas>
+              <div id="cost-donut-legend" class="space-y-2.5 text-xs w-full"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 y-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <div>
+              <h2 class="text-base font-bold">Chi phí theo Nhóm & Tháng (T1–T11)</h2>
+              <p class="text-xs y-muted">T7 cao đột biến do thanh toán tiền điện EVN 2.667.601 đ</p>
+            </div>
+            <div class="relative w-full">
+              <canvas id="chart-cost-monthly" class="w-full block" style="height: 250px;"></canvas>
+              <div id="tip-cost-monthly" class="tooltip-box hidden fixed z-50 rounded-xl p-3 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Salary Verification -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Đối soát Chi phí Nhân sự — Lương Thúy Trâm (5 kỳ = 5.000.000 đ)</h2>
+              <p class="text-xs y-muted">Chu kỳ chi trả vào ngày mùng 5 tháng sau cho lương tháng trước · Quý 3 = 3.000.000 đ · Quý 4* (T10–T11) = 2.000.000 đ</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold self-start" style="background: var(--y-success-bg); color: var(--y-success);">
+              Đủ 1.000.000 đ / tháng (T7–T11)
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr class="text-white text-left" style="background-color: var(--y-brand);">
+                  <th class="py-2.5 px-3 font-semibold rounded-tl-lg">Tháng ghi sổ</th>
+                  <th class="py-2.5 px-2 font-semibold">Quý</th>
+                  <th class="py-2.5 px-2 font-semibold">Ngày chi</th>
+                  <th class="py-2.5 px-2 font-semibold">Nội dung chi</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">Số tiền</th>
+                  <th class="py-2.5 px-3 font-semibold text-right rounded-tr-lg">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums divide-y y-divider">
+                <tr>
+                  <td class="py-2.5 px-3 font-medium">Tháng 7/2026</td>
+                  <td class="py-2.5 px-2">Q3</td>
+                  <td class="py-2.5 px-2">06/07/2026</td>
+                  <td class="py-2.5 px-2">Thanh toán tiền lương Pham Thi Thuy Tram (05/06 – 05/07)</td>
+                  <td class="py-2.5 px-2 text-right font-semibold">1.000.000 đ</td>
+                  <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-xs y-surface border y-border y-muted">Đã chi</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium">Tháng 8/2026</td>
+                  <td class="py-2.5 px-2">Q3</td>
+                  <td class="py-2.5 px-2">05/08/2026</td>
+                  <td class="py-2.5 px-2">Chi lương Trâm tháng 7/2026</td>
+                  <td class="py-2.5 px-2 text-right font-semibold">1.000.000 đ</td>
+                  <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-xs y-surface border y-border y-muted">Đã chi</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium">Tháng 9/2026</td>
+                  <td class="py-2.5 px-2">Q3</td>
+                  <td class="py-2.5 px-2">05/09/2026</td>
+                  <td class="py-2.5 px-2">Chi lương nhân viên Thúy Trâm (tháng 8/2026)</td>
+                  <td class="py-2.5 px-2 text-right font-semibold">1.000.000 đ</td>
+                  <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-xs y-surface border y-border y-muted">Đã chi</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-medium">Tháng 10/2026</td>
+                  <td class="py-2.5 px-2 font-semibold y-brand-text">Q4*</td>
+                  <td class="py-2.5 px-2">05/10/2026</td>
+                  <td class="py-2.5 px-2">Trả lương tháng 9 của Thuý Trâm</td>
+                  <td class="py-2.5 px-2 text-right font-semibold">1.000.000 đ</td>
+                  <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-xs y-surface border y-border y-muted">Đã chi</span></td>
+                </tr>
+                <tr class="y-surface">
+                  <td class="py-2.5 px-3 font-semibold">Tháng 11/2026</td>
+                  <td class="py-2.5 px-2 font-semibold y-brand-text">Q4*</td>
+                  <td class="py-2.5 px-2 font-semibold">05/11/2026</td>
+                  <td class="py-2.5 px-2 font-semibold">Chi lương nhân viên Thúy Trâm (tháng 10/2026)</td>
+                  <td class="py-2.5 px-2 text-right font-bold y-brand-text">1.000.000 đ</td>
+                  <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-xs font-semibold text-white" style="background: var(--y-brand);">Đã cập nhật</span></td>
+                </tr>
+                <tr class="y-muted">
+                  <td class="py-2.5 px-3 italic">Tháng 12/2026</td>
+                  <td class="py-2.5 px-2 italic">Q4</td>
+                  <td class="py-2.5 px-2 italic">~05/12/2026</td>
+                  <td class="py-2.5 px-2 italic">Dự kiến chi lương tháng 11/2026 (ngoài kỳ T1–T11)</td>
+                  <td class="py-2.5 px-2 text-right italic">1.000.000 đ</td>
+                  <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-full text-xs border y-border">Kỳ T12</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Suppliers -->
+        <div class="y-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Cơ cấu Chi phí theo Nhà cung cấp / Hạng mục (T1–T11)</h2>
+              <p class="text-xs y-muted">Top 4 hạng mục (Coffee Way, NCC Nguyên An, Nhân sự, Tạp hóa Vũ) chiếm 73,0% tổng chi phí</p>
+            </div>
+            <input id="search-suppliers" type="text" placeholder="Tìm nhà cung cấp..." oninput="renderSuppliersTable()" class="px-3 py-1.5 rounded-lg text-xs y-surface border y-border focus:outline-none w-48" style="color: var(--y-fg);" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[600px]">
+              <thead>
+                <tr class="text-white text-right" style="background-color: var(--y-brand);">
+                  <th class="text-left py-2.5 px-3 font-semibold w-10 rounded-tl-lg">#</th>
+                  <th class="text-left py-2.5 px-2 font-semibold">Nhà cung cấp / Hạng mục</th>
+                  <th class="py-2.5 px-2 font-semibold">Số khoản chi</th>
+                  <th class="py-2.5 px-2 font-semibold">Tổng chi phí</th>
+                  <th class="py-2.5 px-2 font-semibold w-36">Tỷ trọng</th>
+                  <th class="py-2.5 px-3 font-semibold rounded-tr-lg">Bình quân / lần</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-suppliers" class="tabular-nums divide-y y-divider"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== TAB 4: CUSTOMERS ==================== -->
+      <main id="panel-customers" class="hidden space-y-5">
+        <div class="y-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4" style="border-left-color: var(--y-warning);">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background: var(--y-warning-bg); color: var(--y-warning);">Cảnh báo tập trung khách hàng</span>
+            </div>
+            <h2 class="text-base font-bold">Top 3 khách quen đóng góp 41,0% tổng doanh thu (10.885.000 đ)</h2>
+            <p class="text-xs y-muted">
+              Gồm <strong>Chị Linh</strong> (5.885.000 đ · 22,2%), <strong>Bác Khánh</strong> (2.660.000 đ · 10,0%) và <strong>Chị Hà</strong> (2.340.000 đ · 8,8%). Cần chăm sóc giữ chân nhóm khách trung thành song song với việc mở rộng khách mới qua Grab/Shopee.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0 tabular-nums">
+            <div class="text-center px-3.5 py-2 rounded-xl y-surface border y-border">
+              <div class="text-lg font-bold" style="color: var(--y-warning);">41,0%</div>
+              <div class="text-xs y-muted">Top 3 quen</div>
+            </div>
+            <div class="text-center px-3.5 py-2 rounded-xl y-surface border y-border">
+              <div class="text-lg font-bold y-brand-text">82,4%</div>
+              <div class="text-xs y-muted">Top 12 nhóm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 y-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-bold">Biểu đồ Top 12 Nhóm Khách hàng (VNĐ)</h2>
+            <div class="relative w-full">
+              <canvas id="chart-customers" class="w-full block" style="height: 360px;"></canvas>
+              <div id="tip-customers" class="tooltip-box hidden fixed z-50 rounded-xl p-3 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 y-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-bold">Chi tiết Top 12 Nhóm Khách hàng (T6–T11)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse min-w-[440px]">
+                <thead>
+                  <tr class="text-white text-right" style="background-color: var(--y-brand);">
+                    <th class="text-left py-2 px-2.5 rounded-tl-lg">#</th>
+                    <th class="text-left py-2 px-2">Khách hàng</th>
+                    <th class="py-2 px-2">Dòng GD</th>
+                    <th class="py-2 px-2">Doanh thu</th>
+                    <th class="py-2 px-2">Tỷ trọng</th>
+                    <th class="py-2 px-2.5 rounded-tr-lg">TB / GD</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-customers" class="tabular-nums divide-y y-divider"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== TAB 5: INSIGHTS & SIMULATOR ==================== -->
+      <main id="panel-insights" class="hidden space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-success);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide" style="color: var(--y-success);">1. Điểm sáng tăng trưởng</span>
+              <span class="text-xs font-semibold tabular-nums" style="color: var(--y-success);">+40,2% MoM</span>
+            </div>
+            <p class="text-xs sm:text-sm">
+              Doanh thu giai đoạn bán hàng (T6–T11) đạt <strong>26.562.729 đ</strong> (TB 4,43 tr/tháng; 155.338 đ/ngày). Tháng 11 lập đỉnh cao nhất năm với <strong>5.728.729 đ</strong> và lợi nhuận ròng <strong>+1.921.237 đ</strong> (biên 33,5%, đã tính đủ 1 tr lương NV).
+            </p>
+          </div>
+
+          <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-c1);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide y-brand-text">2. Dòng tiền & Hòa vốn</span>
+              <span class="text-xs font-semibold tabular-nums" style="color: var(--y-success);">+509.268 đ</span>
+            </div>
+            <p class="text-xs sm:text-sm">
+              6 tháng bán hàng tạo thặng dư <strong>+6.064.768 đ</strong> (biên 22,8%), chính thức bù đắp toàn bộ <strong>5.555.500 đ</strong> chi phí nhập nguyên liệu chuẩn bị đầu năm (T1–T5) và đưa dòng tiền lũy kế cả năm về dương từ Tháng 11.
+            </p>
+          </div>
+
+          <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-c3);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide" style="color: var(--y-c3);">3. Kênh bán & Sản phẩm</span>
+              <span class="text-xs font-semibold tabular-nums">Grab ×6,3</span>
+            </div>
+            <p class="text-xs sm:text-sm">
+              Kênh OFFLINE chiếm 93,7%, nhưng <strong>GRAB</strong> tăng tốc vượt bậc trong T11 (đạt 1.354.000 đ, chiếm 23,6% DT tháng 11). Hai món chủ lực <strong>Cà phê sữa đá</strong> (28,1%) và <strong>Nước mát</strong> (22,1%) chiếm 50,2% tổng DT.
+            </p>
+          </div>
+
+          <div class="y-card rounded-2xl p-4 space-y-2 border-t-4" style="border-top-color: var(--y-warning);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide" style="color: var(--y-warning);">4. Rủi ro tập trung khách</span>
+              <span class="text-xs font-semibold tabular-nums" style="color: var(--y-warning);">41,0% DT</span>
+            </div>
+            <p class="text-xs sm:text-sm">
+              3 khách quen lớn nhất (Chị Linh 5,89 tr; Bác Khánh 2,66 tr; Chị Hà 2,34 tr) chiếm ~41% tổng doanh thu. Nên duy trì chất lượng phục vụ giữ chân khách quen, đồng thời tận dụng đà tăng trưởng Grab/Shopee để đa dạng hóa nguồn thu.
+            </p>
+          </div>
+
+          <div class="y-card rounded-2xl p-4 space-y-2 md:col-span-2 border-t-4" style="border-top-color: var(--y-c2);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide y-brand-text">5. Lưu ý chi phí & đối soát cần hoàn thiện</span>
+              <span class="text-xs y-muted">Hành động T12</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-1 list-disc pl-4">
+              <li><strong>Tiền lương NV:</strong> Đã bổ sung đủ 1.000.000 đ ngày 05/11 (lương T10). Kỳ lương T11 (1.000.000 đ) sẽ hạch toán khi chi vào đầu T12.</li>
+              <li><strong>Tiền điện T8–T11:</strong> Hiện sổ mới ghi nhận 1 hóa đơn điện EVN ở T7 (2.667.601 đ) — cần rà soát nếu có hóa đơn điện các tháng T8–T11 chưa nhập sổ.</li>
+              <li><strong>Doanh thu tiềm năng chưa thu:</strong> Còn một số khoản ghi chú chưa thu tiền (T8, T9, T11) và <strong>8 đơn Grab ngày 28–30/10</strong> đang để 0 đ — nếu đối soát bổ sung, doanh thu thực tế sẽ cao hơn.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Simulator -->
+        <div class="y-card rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Bộ mô phỏng Dự phóng Cả năm 2026 (Bổ sung T12 & Điều chỉnh đối soát)</h2>
+              <p class="text-xs y-muted">Kéo thanh trượt để ước tính nhanh lợi nhuận & dòng tiền cuối năm 2026</p>
+            </div>
+            <button onclick="resetSimulator()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white self-start" style="background: var(--y-brand);">
+              Đặt lại mặc định
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <label for="sim-rev12" class="font-medium">Dự kiến Doanh thu Tháng 12</label>
+                  <span id="sim-rev12-out" class="font-mono font-bold tabular-nums y-brand-text">5.700.000 đ</span>
+                </div>
+                <input id="sim-rev12" type="range" min="2000000" max="10000000" step="100000" value="5700000" oninput="updateSimulator()" class="w-full y-range" />
+                <div class="flex justify-between text-xs y-muted"><span>2 tr</span><span>T11 thực tế: 5,73 tr</span><span>10 tr</span></div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <label for="sim-cogs12" class="font-medium">Dự kiến Nguyên liệu & Nước uống Tháng 12</label>
+                  <span id="sim-cogs12-out" class="font-mono font-bold tabular-nums">2.600.000 đ</span>
+                </div>
+                <input id="sim-cogs12" type="range" min="500000" max="5000000" step="100000" value="2600000" oninput="updateSimulator()" class="w-full y-range" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <label for="sim-sal12" class="font-medium">Lương NV chi trong T12 (lương T11)</label>
+                  <span id="sim-sal12-out" class="font-mono font-bold tabular-nums">1.000.000 đ</span>
+                </div>
+                <input id="sim-sal12" type="range" min="0" max="2000000" step="100000" value="1000000" oninput="updateSimulator()" class="w-full y-range" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <label for="sim-elec" class="font-medium">Dự phòng chi phí điện bổ sung (T8–T12 nếu phát sinh)</label>
+                  <span id="sim-elec-out" class="font-mono font-bold tabular-nums">0 đ</span>
+                </div>
+                <input id="sim-elec" type="range" min="0" max="5000000" step="100000" value="0" oninput="updateSimulator()" class="w-full y-range" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 y-surface border y-border rounded-2xl p-4 space-y-3 tabular-nums">
+              <h3 class="text-xs font-bold uppercase tracking-wide y-brand-text">Kết quả dự phóng cả năm 2026 (T1–T12)</h3>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between">
+                  <span class="y-muted">Doanh thu dự phóng T6–T12</span>
+                  <span id="out-total-rev" class="font-bold">32.262.729 đ</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="y-muted">Tổng chi phí T1–T12</span>
+                  <span id="out-total-cost" class="font-semibold">29.653.461 đ</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t y-border">
+                  <span class="font-medium">Lợi nhuận riêng Tháng 12</span>
+                  <span id="out-net-12" class="font-bold">+2.100.000 đ</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="font-medium">Lợi nhuận bán hàng (T6–T12)</span>
+                  <span id="out-net-sales" class="font-bold">+8.164.768 đ</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-2 border-t y-border">
+                  <span class="font-bold">Dòng tiền ròng cả năm 2026</span>
+                  <span id="out-net-year" class="text-lg font-bold">+2.609.268 đ</span>
+                </div>
+                <div class="flex justify-between text-xs y-muted">
+                  <span>Biên LN bán hàng (T6–T12)</span>
+                  <span id="out-margin-sales" class="font-semibold" style="color: var(--y-fg);">25,3%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="text-xs y-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t y-border">
+        <span>Yorn Coffee · Báo cáo KQKD năm 2026 & Sổ thu chi tiền mặt T1–T11 (Bản sạch)</span>
+        <span>Bộ nhận diện màu xanh thương hiệu #0B3954 · Cập nhật 15/12/2026</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const MONTHLY = [
+      { m: 1, label: 'T1', full: 'Tháng 1/2026', days: 0, tx: 0, ck: 0, tm: 0, rev: 0, cost: 1267000, net: -1267000, cum: -1267000, cogs: 1267000, sal: 0, util: 0, eq: 0, offline: 0, grab: 0, shopee: 0 },
+      { m: 2, label: 'T2', full: 'Tháng 2/2026', days: 0, tx: 0, ck: 0, tm: 0, rev: 0, cost: 1280000, net: -1280000, cum: -2547000, cogs: 1280000, sal: 0, util: 0, eq: 0, offline: 0, grab: 0, shopee: 0 },
+      { m: 3, label: 'T3', full: 'Tháng 3/2026', days: 0, tx: 0, ck: 0, tm: 0, rev: 0, cost: 1039500, net: -1039500, cum: -3586500, cogs: 1039500, sal: 0, util: 0, eq: 0, offline: 0, grab: 0, shopee: 0 },
+      { m: 4, label: 'T4', full: 'Tháng 4/2026', days: 0, tx: 0, ck: 0, tm: 0, rev: 0, cost: 1514000, net: -1514000, cum: -5100500, cogs: 1514000, sal: 0, util: 0, eq: 0, offline: 0, grab: 0, shopee: 0 },
+      { m: 5, label: 'T5', full: 'Tháng 5/2026', days: 0, tx: 0, ck: 0, tm: 0, rev: 0, cost: 455000, net: -455000, cum: -5555500, cogs: 455000, sal: 0, util: 0, eq: 0, offline: 0, grab: 0, shopee: 0 },
+      { m: 6, label: 'T6', full: 'Tháng 6/2026', days: 26, tx: 100, ck: 1320000, tm: 1562000, rev: 2882000, cost: 1461000, net: 1421000, cum: -4134500, cogs: 1356000, sal: 0, util: 0, eq: 105000, offline: 2882000, grab: 0, shopee: 0 },
+      { m: 7, label: 'T7', full: 'Tháng 7/2026', days: 29, tx: 128, ck: 3647000, tm: 1281000, rev: 4928000, cost: 6187601, net: -1259601, cum: -5394101, cogs: 2520000, sal: 1000000, util: 2667601, eq: 0, offline: 4898000, grab: 30000, shopee: 0 },
+      { m: 8, label: 'T8', full: 'Tháng 8/2026', days: 31, tx: 144, ck: 3460000, tm: 1137000, rev: 4597000, cost: 2360000, net: 2237000, cum: -3157101, cogs: 1360000, sal: 1000000, util: 0, eq: 0, offline: 4542000, grab: 55000, shopee: 0 },
+      { m: 9, label: 'T9', full: 'Tháng 9/2026', days: 29, tx: 135, ck: 2958000, tm: 1383000, rev: 4341000, cost: 2928400, net: 1412600, cum: -1744501, cogs: 1143400, sal: 1000000, util: 285000, eq: 500000, offline: 4341000, grab: 0, shopee: 0 },
+      { m: 10, label: 'T10', full: 'Tháng 10/2026', days: 26, tx: 133, ck: 2792000, tm: 1294000, rev: 4086000, cost: 3753468, net: 332532, cum: -1411969, cogs: 2509500, sal: 1000000, util: 185000, eq: 58968, offline: 3872000, grab: 214000, shopee: 0 },
+      { m: 11, label: 'T11', full: 'Tháng 11/2026', days: 30, tx: 149, ck: 3675000, tm: 2053729, rev: 5728729, cost: 3807492, net: 1921237, cum: 509268, cogs: 2655492, sal: 1000000, util: 135000, eq: 17000, offline: 4360000, grab: 1354000, shopee: 14729 }
+    ];
+
+    const QUARTERLY_ROWS = [
+      { type: 'section', name: 'A. DOANH THU BÁN HÀNG' },
+      { name: '  1. Doanh thu Chuyển khoản', vals: [0, 1320000, 10065000, 6467000, 0, 17852000, 17852000], pct: '67,2%' },
+      { name: '  2. Doanh thu Tiền mặt', vals: [0, 1562000, 3801000, 3347729, 0, 8710729, 8710729], pct: '32,8%' },
+      { name: '     (Trong đó: Kênh App Grab & Shopee)', muted: true, vals: [0, 0, 85000, 1582729, 0, 1667729, 1667729], pct: '6,3%' },
+      { type: 'total', name: 'TỔNG DOANH THU BÁN HÀNG (A)', vals: [0, 2882000, 13866000, 9814729, 0, 26562729, 26562729], pct: '100,0%' },
+      { type: 'section', name: 'B. CHI PHÍ HOẠT ĐỘNG' },
+      { name: '  1. Giá vốn nguyên liệu & hàng hóa', vals: [3586500, 3325000, 5023400, 5164992, 5555500, 11544392, 17099892], pct: '43,5%' },
+      { name: '  2. Chi phí nhân sự (Lương NV)', highlightQ4: true, vals: [0, 0, 3000000, 2000000, 0, 5000000, 5000000], pct: '18,8%' },
+      { name: '  3. Chi phí điện & nước sinh hoạt', vals: [0, 0, 2952601, 320000, 0, 3272601, 3272601], pct: '12,3%' },
+      { name: '  4. Chi phí thiết bị, bảo trì & khác', vals: [0, 105000, 500000, 75968, 0, 680968, 680968], pct: '2,6%' },
+      { type: 'total', name: 'TỔNG CHI PHÍ HOẠT ĐỘNG (B)', vals: [3586500, 3430000, 11476001, 7560960, 5555500, 20497961, 26053461], pct: '77,2%' },
+      { type: 'section', name: 'C. KẾT QUẢ KINH DOANH (THU − CHI)' },
+      { type: 'net', name: 'LỢI NHUẬN / DÒNG TIỀN RÒNG (A − B)', vals: [-3586500, -548000, 2389999, 2253769, -5555500, 6064768, 509268], pct: '22,8%' },
+      { type: 'margin', name: 'Biên lợi nhuận ròng (% / Doanh thu)', vals: ['0,0%', '-19,0%', '17,2%', '23,0%', '0,0%', '22,8%', '1,9%'], pct: '22,8%' }
+    ];
+
+    const TOP_PRODUCTS = [
+      { rank: 1, name: 'Cà phê sữa đá', orders: 352, qty: 379, rev: 7457000, pct: 28.1, avg: 19675 },
+      { rank: 2, name: 'Nước mát', orders: 27, qty: 343, rev: 5869000, pct: 22.1, avg: 17111 },
+      { rank: 3, name: 'Cà phê đen đá', orders: 88, qty: 97, rev: 1825729, pct: 6.9, avg: 18822 },
+      { rank: 4, name: 'Cacao latte', orders: 28, qty: 36, rev: 763000, pct: 2.9, avg: 21194 },
+      { rank: 5, name: 'Trà tắc thái xanh', orders: 11, qty: 36, rev: 734000, pct: 2.8, avg: 20389 },
+      { rank: 6, name: 'Cà phê Red Bazan (bán sỉ/lẻ)', orders: 1, qty: 1, rev: 560000, pct: 2.1, avg: 560000 },
+      { rank: 7, name: 'Matcha coldwhisk', orders: 19, qty: 24, rev: 551000, pct: 2.1, avg: 22958 },
+      { rank: 8, name: 'Revive chanh muối', orders: 1, qty: 48, rev: 480000, pct: 1.8, avg: 10000 },
+      { rank: 9, name: 'Revive muối khoáng', orders: 1, qty: 48, rev: 480000, pct: 1.8, avg: 10000 },
+      { rank: 10, name: 'Cam vắt', orders: 16, qty: 24, rev: 470000, pct: 1.8, avg: 19583 },
+      { rank: 11, name: 'Nước Aqualife', orders: 3, qty: 4, rev: 460000, pct: 1.7, avg: 115000 },
+      { rank: 12, name: 'Cacao sữa', orders: 14, qty: 16, rev: 370000, pct: 1.4, avg: 23125 },
+      { rank: 13, name: 'Sữa chua lắc', orders: 12, qty: 16, rev: 326000, pct: 1.2, avg: 20375 },
+      { rank: 14, name: 'Trà sữa truyền thống', orders: 2, qty: 13, rev: 325000, pct: 1.2, avg: 25000 },
+      { rank: 15, name: 'Bạc sỉu', orders: 16, qty: 16, rev: 322000, pct: 1.2, avg: 20125 },
+      { rank: 16, name: 'Sữa hạt yến mạch Oatside hộp 1L', orders: 1, qty: 6, rev: 240000, pct: 0.9, avg: 40000 },
+      { rank: 17, name: 'Khoai môn latte', orders: 7, qty: 10, rev: 233000, pct: 0.9, avg: 23300 },
+      { rank: 18, name: 'Matcha latte', orders: 8, qty: 9, rev: 215000, pct: 0.8, avg: 23889 },
+      { rank: 19, name: '250g Arabica', orders: 1, qty: 1, rev: 200000, pct: 0.8, avg: 200000 },
+      { rank: 20, name: 'Trứng gà luộc', orders: 2, qty: 59, rev: 195000, pct: 0.7, avg: 3305 }
+    ];
+
+    const CUP_SIZES = [
+      { label: '(Không phân size)', count: 386, pct: 48.9, cVar: '--y-c1' },
+      { label: 'M (360ML)', count: 278, pct: 35.2, cVar: '--y-c2' },
+      { label: 'L (500ML)', count: 117, pct: 14.8, cVar: '--y-c3' },
+      { label: 'XL (1000ML)', count: 8, pct: 1.0, cVar: '--y-c4' }
+    ];
+
+    const COST_GROUPS = [
+      { name: 'Giá vốn nguyên liệu & hàng hóa', total: 17099892, pct: 65.6, colorVar: '--y-c1' },
+      { name: 'Chi phí nhân sự (Lương NV)', total: 5000000, pct: 19.2, colorVar: '--y-c2' },
+      { name: 'Chi phí điện & nước sinh hoạt', total: 3272601, pct: 12.6, colorVar: '--y-c3' },
+      { name: 'Chi phí thiết bị, bảo trì & khác', total: 680968, pct: 2.6, colorVar: '--y-c4' }
+    ];
+
+    const SUPPLIERS = [
+      { rank: 1, name: 'Coffee Way (Cà phê)', count: 8, total: 5355000, pct: 20.6, avg: 669375 },
+      { rank: 2, name: 'NCC Nguyên An', count: 8, total: 5017500, pct: 19.3, avg: 627188 },
+      { rank: 3, name: 'Nhân sự (Thúy Trâm)', count: 5, total: 5000000, pct: 19.2, avg: 1000000, highlight: true },
+      { rank: 4, name: 'Tạp hóa Vũ (Anh Vũ)', count: 28, total: 3630992, pct: 13.9, avg: 129678 },
+      { rank: 5, name: 'Điện lực EVN HCM', count: 1, total: 2667601, pct: 10.2, avg: 2667601 },
+      { rank: 6, name: 'NCC khác / Mua lẻ', count: 21, total: 1671000, pct: 6.4, avg: 79571 },
+      { rank: 7, name: 'Sản xuất 3K', count: 1, total: 842400, pct: 3.2, avg: 842400 },
+      { rank: 8, name: 'Đại lý nước Trường Phát', count: 4, total: 605000, pct: 2.3, avg: 151250 },
+      { rank: 9, name: 'Anh Lợi (Thiết bị)', count: 1, total: 500000, pct: 1.9, avg: 500000 },
+      { rank: 10, name: 'P Taste (Nguyên liệu)', count: 2, total: 347000, pct: 1.3, avg: 173500 },
+      { rank: 11, name: 'Bách Hóa Xanh', count: 5, total: 208000, pct: 0.8, avg: 41600 },
+      { rank: 12, name: 'Dịch vụ Ann', count: 1, total: 100000, pct: 0.4, avg: 100000 },
+      { rank: 13, name: 'Lalamove / Bảo trì máy', count: 1, total: 58968, pct: 0.2, avg: 58968 },
+      { rank: 14, name: 'NCC Kota', count: 1, total: 50000, pct: 0.2, avg: 50000 }
+    ];
+
+    const TOP_CUSTOMERS = [
+      { rank: 1, name: 'Chị Linh', tx: 53, rev: 5885000, pct: 22.2, avg: 111038, vip: true },
+      { rank: 2, name: '(Khách lẻ / Không ghi tên)', tx: 151, rev: 3918000, pct: 14.7, avg: 25947 },
+      { rank: 3, name: 'Bác Khánh', tx: 120, rev: 2660000, pct: 10.0, avg: 22167, vip: true },
+      { rank: 4, name: 'Chị Hà', tx: 113, rev: 2340000, pct: 8.8, avg: 20708, vip: true },
+      { rank: 5, name: 'Grab (Khách đặt app)', tx: 64, rev: 1653000, pct: 6.2, avg: 25828 },
+      { rank: 6, name: 'Khách mới / Vãng lai', tx: 53, rev: 1106000, pct: 4.2, avg: 20868 },
+      { rank: 7, name: 'Khách lẻ / Không ghi tên', tx: 18, rev: 997000, pct: 3.8, avg: 55389 },
+      { rank: 8, name: 'Cty Uniland', tx: 2, rev: 960000, pct: 3.6, avg: 480000 },
+      { rank: 9, name: 'Mẹ Loan', tx: 5, rev: 844000, pct: 3.2, avg: 168800 },
+      { rank: 10, name: 'Chị Phương', tx: 17, rev: 520000, pct: 2.0, avg: 30588 },
+      { rank: 11, name: 'Nhà 125/36', tx: 30, rev: 515000, pct: 1.9, avg: 17167 },
+      { rank: 12, name: 'Chị Tuyền KSKD', tx: 3, rev: 485000, pct: 1.8, avg: 161667 }
+    ];
+
+    // ==================== THEME SYNC ====================
+    function syncHostTheme() {
+      const root = document.getElementById('yorn-root');
+      let isDark = false;
+      if (document.documentElement.classList.contains('dark')) {
+        isDark = true;
+      } else if (document.documentElement.classList.contains('light')) {
+        isDark = false;
+      } else {
+        const bg = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+        const m = bg.match(/\d+/g);
+        if (m && m.length >= 3) {
+          const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]);
+          isDark = lum < 128;
+        }
+      }
+      root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      requestAnimationFrame(drawAllVisibleCharts);
+    }
+
+    // ==================== HELPERS ====================
+    let globalScope = 'sales';
+    let activeTab = 'overview';
+
+    function fmtVND(n, signed = false) {
+      if (n === 0) return '-';
+      const abs = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      if (n < 0) return '-' + abs;
+      return (signed ? '+' : '') + abs;
+    }
+
+    function fmtVNDFull(n, signed = false) {
+      if (n === 0) return '0 đ';
+      return fmtVND(n, signed) + ' đ';
+    }
+
+    function fmtShort(n) {
+      const abs = Math.abs(n);
+      const sign = n < 0 ? '-' : '';
+      if (abs >= 1e6) return sign + (abs / 1e6).toFixed(1).replace('.', ',') + 'tr';
+      if (abs >= 1e3) return sign + Math.round(abs / 1e3) + 'k';
+      return n.toString();
+    }
+
+    function getY(varName) {
+      return getComputedStyle(document.getElementById('yorn-root')).getPropertyValue(varName).trim() || '#0B3954';
+    }
+
+    function setupCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(rect.width || canvas.width || 300, 120);
+      const h = Math.max(rect.height || canvas.height || 200, 100);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+
+    // ==================== SCOPE & TABS ====================
+    function setGlobalScope(scope) {
+      globalScope = scope;
+      document.getElementById('scope-sales').setAttribute('data-active', scope === 'sales');
+      document.getElementById('scope-year').setAttribute('data-active', scope === 'year');
+
+      if (scope === 'sales') {
+        document.getElementById('kpi-rev-badge').textContent = '6 tháng bán';
+        document.getElementById('kpi-cost-label').textContent = 'Chi phí bán hàng (T6–T11)';
+        document.getElementById('kpi-cost-badge').textContent = '77,2% DT';
+        document.getElementById('kpi-cost-val').textContent = '20.497.961 đ';
+        document.getElementById('kpi-cost-sub').textContent = 'Cả năm T1–T11: 26.053.461 đ (chuẩn bị T1–T5: 5.555.500 đ)';
+        document.getElementById('kpi-net-label').textContent = 'Lợi nhuận ròng (T6–T11)';
+        document.getElementById('kpi-net-badge').textContent = 'Biên 22,8%';
+        document.getElementById('kpi-net-val').textContent = '+6.064.768 đ';
+      } else {
+        document.getElementById('kpi-rev-badge').textContent = '11 tháng (T1–T11)';
+        document.getElementById('kpi-cost-label').textContent = 'Tổng chi phí cả năm (T1–T11)';
+        document.getElementById('kpi-cost-badge').textContent = '98,1% DT';
+        document.getElementById('kpi-cost-val').textContent = '26.053.461 đ';
+        document.getElementById('kpi-cost-sub').textContent = 'Gồm 5.555.500 đ nhập hàng chuẩn bị T1–T5 + 20.497.961 đ T6–T11';
+        document.getElementById('kpi-net-label').textContent = 'Lợi nhuận ròng cả năm';
+        document.getElementById('kpi-net-badge').textContent = 'Biên 1,9%';
+        document.getElementById('kpi-net-val').textContent = '+509.268 đ';
+      }
+      drawAllVisibleCharts();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.setAttribute('data-active', btn.getAttribute('data-tab') === tab);
+      });
+      ['overview', 'revenue', 'expenses', 'customers', 'insights'].forEach(id => {
+        document.getElementById('panel-' + id).classList.toggle('hidden', id !== tab);
+      });
+      requestAnimationFrame(drawAllVisibleCharts);
+    }
+
+    // ==================== TABLES ====================
+    function renderQuarterlyTable() {
+      document.getElementById('tbody-quarterly').innerHTML = QUARTERLY_ROWS.map(row => {
+        if (row.type === 'section') {
+          return `<tr class="y-surface-strong"><td colspan="9" class="py-2 px-3 font-bold text-xs tracking-wide y-brand-text">${row.name}</td></tr>`;
+        }
+        const isTotal = row.type === 'total';
+        const isNet = row.type === 'net';
+        const isMargin = row.type === 'margin';
+        const rowClass = isNet
+          ? 'font-bold'
+          : isTotal
+            ? 'y-surface font-bold'
+            : row.highlightQ4
+              ? 'y-surface'
+              : '';
+        const rowStyle = isNet ? 'background: var(--y-success-bg);' : '';
+        const cells = row.vals.map((v, idx) => {
+          let cls = 'py-2 px-2 text-right ';
+          let st = '';
+          let text = isMargin ? v : fmtVND(v, isNet);
+          if (isNet && typeof v === 'number') {
+            st = `color:${v > 0 ? 'var(--y-success)' : v < 0 ? 'var(--y-error)' : 'var(--y-fg)'};`;
+          } else if (row.highlightQ4 && idx === 3) {
+            cls += 'font-bold y-brand-text';
+            text = fmtVND(v) + ' ✓';
+          } else if (row.muted) {
+            cls += 'y-muted italic';
+          }
+          return `<td class="${cls}" style="${st}">${text}</td>`;
+        }).join('');
+        const nameCls = 'py-2 px-3 text-left whitespace-pre ' + (row.muted ? 'y-muted italic' : (row.highlightQ4 ? 'font-semibold' : ''));
+        return `<tr class="${rowClass}" style="${rowStyle}"><td class="${nameCls}">${row.name}</td>${cells}<td class="py-2 px-3 text-right font-medium y-muted">${row.pct}</td></tr>`;
+      }).join('');
+    }
+
+    function renderMonthlyTable() {
+      const rows = MONTHLY.map((r, idx) => {
+        const avgDay = r.days > 0 ? Math.round(r.rev / r.days) : 0;
+        const margin = r.rev > 0 ? (r.net / r.rev * 100) : 0;
+        const rowBg = r.m === 11 ? 'y-surface-strong' : (idx % 2 === 1 ? 'y-surface' : '');
+        return `<tr class="${rowBg}">
+          <td class="py-2 px-3 font-medium">${r.full}${r.m === 11 ? ' <span class="text-xs y-brand-text font-bold">★</span>' : ''}</td>
+          <td class="py-2 px-2 text-right y-muted">${r.days || '-'}</td>
+          <td class="py-2 px-2 text-right y-muted">${r.tx || '-'}</td>
+          <td class="py-2 px-2 text-right">${fmtVND(r.ck)}</td>
+          <td class="py-2 px-2 text-right">${fmtVND(r.tm)}</td>
+          <td class="py-2 px-2 text-right font-semibold">${fmtVND(r.rev)}</td>
+          <td class="py-2 px-2 text-right y-muted">${fmtVND(avgDay)}</td>
+          <td class="py-2 px-2 text-right">${fmtVND(r.cost)}</td>
+          <td class="py-2 px-2 text-right font-semibold" style="color:${r.net > 0 ? 'var(--y-success)' : r.net < 0 ? 'var(--y-error)' : 'var(--y-fg)'}">${fmtVND(r.net, true)}</td>
+          <td class="py-2 px-2 text-right y-muted">${r.rev > 0 ? margin.toFixed(1).replace('.', ',') + '%' : '0,0%'}</td>
+          <td class="py-2 px-3 text-right font-bold" style="color:${r.cum >= 0 ? 'var(--y-success)' : 'var(--y-error)'}">${fmtVND(r.cum, true)}</td>
+        </tr>`;
+      }).join('');
+
+      const footer = `
+        <tr class="font-bold" style="background: var(--y-success-bg);">
+          <td class="py-2.5 px-3">Tổng T6–T11 (Bán hàng)</td>
+          <td class="py-2.5 px-2 text-right">171</td>
+          <td class="py-2.5 px-2 text-right">789</td>
+          <td class="py-2.5 px-2 text-right">17.852.000</td>
+          <td class="py-2.5 px-2 text-right">8.710.729</td>
+          <td class="py-2.5 px-2 text-right">26.562.729</td>
+          <td class="py-2.5 px-2 text-right">155.338</td>
+          <td class="py-2.5 px-2 text-right">20.497.961</td>
+          <td class="py-2.5 px-2 text-right" style="color: var(--y-success);">+6.064.768</td>
+          <td class="py-2.5 px-2 text-right">22,8%</td>
+          <td class="py-2.5 px-3 text-right" style="color: var(--y-success);">+6.064.768</td>
+        </tr>
+        <tr class="font-bold y-surface-strong">
+          <td class="py-2.5 px-3">TỔNG CẢ NĂM 2026* (T1–T11)</td>
+          <td class="py-2.5 px-2 text-right">171</td>
+          <td class="py-2.5 px-2 text-right">789</td>
+          <td class="py-2.5 px-2 text-right">17.852.000</td>
+          <td class="py-2.5 px-2 text-right">8.710.729</td>
+          <td class="py-2.5 px-2 text-right">26.562.729</td>
+          <td class="py-2.5 px-2 text-right">155.338</td>
+          <td class="py-2.5 px-2 text-right">26.053.461</td>
+          <td class="py-2.5 px-2 text-right" style="color: var(--y-success);">+509.268</td>
+          <td class="py-2.5 px-2 text-right">1,9%</td>
+          <td class="py-2.5 px-3 text-right" style="color: var(--y-success);">+509.268</td>
+        </tr>`;
+      document.getElementById('tbody-monthly').innerHTML = rows + footer;
+    }
+
+    function renderChannelsTable() {
+      const sales = MONTHLY.slice(5);
+      const defs = [
+        { name: 'OFFLINE', key: 'offline', total: 24895000, pct: '93,7%' },
+        { name: 'GRAB', key: 'grab', total: 1653000, pct: '6,2%', hi: true },
+        { name: 'SHOPEE', key: 'shopee', total: 14729, pct: '0,1%' },
+        { name: 'Chuyển khoản', key: 'ck', total: 17852000, pct: '67,2%', sep: true },
+        { name: 'Tiền mặt', key: 'tm', total: 8710729, pct: '32,8%' }
+      ];
+      document.getElementById('tbody-channels').innerHTML = defs.map(d => `
+        <tr class="${d.hi ? 'y-surface' : ''}" style="${d.sep ? 'border-top: 2px solid var(--y-border);' : ''}">
+          <td class="py-2 px-3 font-semibold">${d.name}</td>
+          ${sales.map(s => `<td class="py-2 px-2 text-right">${fmtVND(s[d.key])}</td>`).join('')}
+          <td class="py-2 px-2 text-right font-bold">${fmtVND(d.total)}</td>
+          <td class="py-2 px-3 text-right y-muted font-medium">${d.pct}</td>
+        </tr>`).join('');
+
+      document.getElementById('size-bars').innerHTML = CUP_SIZES.map(s => `
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span>${s.label}</span>
+            <span class="tabular-nums font-semibold">${s.count} <span class="y-muted font-normal">(${s.pct.toFixed(1).replace('.', ',')}%)</span></span>
+          </div>
+          <div class="w-full h-2 rounded-full y-surface overflow-hidden">
+            <div class="h-full rounded-full" style="width: ${s.pct}%; background: var(${s.cVar});"></div>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderProductsTable() {
+      const q = (document.getElementById('search-products').value || '').trim().toLowerCase();
+      const sortKey = document.getElementById('sort-products').value;
+      const list = TOP_PRODUCTS.filter(p => p.name.toLowerCase().includes(q)).slice().sort((a, b) => b[sortKey] - a[sortKey]);
+      const maxPct = 28.1;
+
+      document.getElementById('tbody-products').innerHTML = list.map((p, idx) => `
+        <tr class="${idx % 2 === 1 ? 'y-surface' : ''}">
+          <td class="py-2 px-3 text-left y-muted">${p.rank}</td>
+          <td class="py-2 px-2 text-left font-medium">${p.name}</td>
+          <td class="py-2 px-2 text-right">${p.orders}</td>
+          <td class="py-2 px-2 text-right">${p.qty}</td>
+          <td class="py-2 px-2 text-right font-semibold">${fmtVND(p.rev)}</td>
+          <td class="py-2 px-2">
+            <div class="flex items-center justify-end gap-2">
+              <div class="w-16 h-2 rounded-full y-surface-strong overflow-hidden hidden sm:block">
+                <div class="h-full rounded-full" style="width: ${(p.pct / maxPct * 100).toFixed(1)}%; background: var(--y-c1);"></div>
+              </div>
+              <span class="w-11 text-right">${p.pct.toFixed(1).replace('.', ',')}%</span>
+            </div>
+          </td>
+          <td class="py-2 px-3 text-right y-muted">${fmtVND(p.avg)}</td>
+        </tr>`).join('') + `
+        <tr class="font-bold y-surface-strong">
+          <td class="py-2.5 px-3"></td>
+          <td class="py-2.5 px-2 text-left">Tổng Top 20 sản phẩm</td>
+          <td class="py-2.5 px-2 text-right">610</td>
+          <td class="py-2.5 px-2 text-right">1.186</td>
+          <td class="py-2.5 px-2 text-right">22.075.729</td>
+          <td class="py-2.5 px-2 text-right">83,1%</td>
+          <td class="py-2.5 px-3 text-right">-</td>
+        </tr>`;
+    }
+
+    function renderSuppliersTable() {
+      const q = (document.getElementById('search-suppliers').value || '').trim().toLowerCase();
+      const list = SUPPLIERS.filter(s => s.name.toLowerCase().includes(q));
+      const maxPct = 20.6;
+      document.getElementById('tbody-suppliers').innerHTML = list.map((s, idx) => `
+        <tr class="${s.highlight ? 'y-surface-strong' : (idx % 2 === 1 ? 'y-surface' : '')}">
+          <td class="py-2 px-3 text-left y-muted">${s.rank}</td>
+          <td class="py-2 px-2 text-left font-medium">${s.name}${s.highlight ? ' <span class="text-xs y-brand-text font-semibold">(5 kỳ)</span>' : ''}</td>
+          <td class="py-2 px-2 text-right">${s.count}</td>
+          <td class="py-2 px-2 text-right font-semibold">${fmtVND(s.total)}</td>
+          <td class="py-2 px-2">
+            <div class="flex items-center justify-end gap-2">
+              <div class="w-16 h-2 rounded-full y-surface-strong overflow-hidden hidden sm:block">
+                <div class="h-full rounded-full" style="width: ${(s.pct / maxPct * 100).toFixed(1)}%; background: ${s.highlight ? 'var(--y-c1)' : 'var(--y-c2)'};"></div>
+              </div>
+              <span class="w-11 text-right">${s.pct.toFixed(1).replace('.', ',')}%</span>
+            </div>
+          </td>
+          <td class="py-2 px-3 text-right y-muted">${fmtVND(s.avg)}</td>
+        </tr>`).join('') + `
+        <tr class="font-bold y-surface-strong">
+          <td class="py-2.5 px-3"></td>
+          <td class="py-2.5 px-2 text-left">TỔNG CỘNG (T1–T11)</td>
+          <td class="py-2.5 px-2 text-right">87</td>
+          <td class="py-2.5 px-2 text-right">26.053.461</td>
+          <td class="py-2.5 px-2 text-right">100,0%</td>
+          <td class="py-2.5 px-3 text-right">299.465</td>
+        </tr>`;
+    }
+
+    function renderCustomersTable() {
+      document.getElementById('tbody-customers').innerHTML = TOP_CUSTOMERS.map((c, idx) => `
+        <tr class="${c.vip ? 'y-surface' : (idx % 2 === 1 ? 'y-surface' : '')}">
+          <td class="py-2 px-2.5 text-left y-muted">${c.rank}</td>
+          <td class="py-2 px-2 text-left font-medium">${c.name}${c.vip ? ' <span class="text-xs font-bold" style="color: var(--y-warning);">●</span>' : ''}</td>
+          <td class="py-2 px-2 text-right">${c.tx}</td>
+          <td class="py-2 px-2 text-right font-semibold">${fmtVND(c.rev)}</td>
+          <td class="py-2 px-2 text-right">${c.pct.toFixed(1).replace('.', ',')}%</td>
+          <td class="py-2 px-2.5 text-right y-muted">${fmtVND(c.avg)}</td>
+        </tr>`).join('') + `
+        <tr class="font-bold y-surface-strong">
+          <td class="py-2.5 px-2.5"></td>
+          <td class="py-2.5 px-2 text-left">Tổng Top 12 nhóm</td>
+          <td class="py-2.5 px-2 text-right">629</td>
+          <td class="py-2.5 px-2 text-right">21.883.000</td>
+          <td class="py-2.5 px-2 text-right">82,4%</td>
+          <td class="py-2.5 px-2.5 text-right">-</td>
+        </tr>`;
+    }
+
+    // ==================== CHARTS ====================
+    const chartMeta = {};
+
+    function drawOverviewChart() {
+      const canvas = document.getElementById('chart-overview');
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const data = globalScope === 'sales' ? MONTHLY.slice(5) : MONTHLY;
+
+      const pad = { top: 24, right: 20, bottom: 34, left: 56 };
+      const cw = w - pad.left - pad.right;
+      const ch = h - pad.top - pad.bottom;
+
+      const maxPos = 6600000;
+      const minNeg = globalScope === 'sales' ? -5800000 : -6000000;
+      const range = maxPos - minNeg;
+      const yOf = val => pad.top + ((maxPos - val) / range) * ch;
+      const zeroY = yOf(0);
+
+      const fg = getY('--y-fg');
+      const muted = getY('--y-muted');
+      const border = getY('--y-border');
+      const cRev = getY('--y-c1');
+      const cCost = getY('--y-c2');
+      const cLine = getY('--y-success');
+      const cardBg = getY('--y-card');
+
+      ctx.font = '12px system-ui, -apple-system, sans-serif';
+      [6000000, 4000000, 2000000, 0, -2000000, -4000000, -6000000].forEach(t => {
+        const y = yOf(t);
+        if (y < pad.top - 2 || y > h - pad.bottom + 2) return;
+        ctx.strokeStyle = t === 0 ? muted : border;
+        ctx.lineWidth = t === 0 ? 1.2 : 0.8;
+        ctx.setLineDash(t === 0 ? [] : [3, 3]);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(fmtShort(t), pad.left - 8, y);
+      });
+
+      const step = cw / data.length;
+      const barW = Math.min(Math.max(step * 0.28, 8), 26);
+      const hitboxes = [];
+
+      data.forEach((d, i) => {
+        const cx = pad.left + step * i + step / 2;
+        const rH = zeroY - yOf(d.rev);
+        if (rH > 0) {
+          ctx.fillStyle = cRev;
+          ctx.beginPath(); ctx.roundRect(cx - barW - 2, yOf(d.rev), barW, rH, [4, 4, 0, 0]); ctx.fill();
+        }
+        const cH = zeroY - yOf(d.cost);
+        if (cH > 0) {
+          ctx.fillStyle = cCost;
+          ctx.beginPath(); ctx.roundRect(cx + 2, yOf(d.cost), barW, cH, [4, 4, 0, 0]); ctx.fill();
+        }
+        ctx.fillStyle = d.m === 11 ? fg : muted;
+        ctx.font = (d.m === 11 ? 'bold ' : '') + '12px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillText(d.label, cx, h - pad.bottom + 10);
+        hitboxes.push({ x: pad.left + step * i, w: step, d });
+      });
+
+      ctx.strokeStyle = cLine;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      data.forEach((d, i) => {
+        const cx = pad.left + step * i + step / 2;
+        const cy = yOf(d.cum);
+        if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+      });
+      ctx.stroke();
+
+      data.forEach((d, i) => {
+        const cx = pad.left + step * i + step / 2;
+        const cy = yOf(d.cum);
+        ctx.fillStyle = cardBg;
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = cLine; ctx.lineWidth = 2.2; ctx.stroke();
+      });
+
+      chartMeta.overview = { hitboxes };
+    }
+
+    function drawChannelsChart() {
+      const canvas = document.getElementById('chart-channels');
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const data = MONTHLY.slice(5);
+      const pad = { top: 20, right: 16, bottom: 32, left: 54 };
+      const cw = w - pad.left - pad.right;
+      const ch = h - pad.top - pad.bottom;
+      const maxVal = 6200000;
+      const yOf = val => pad.top + ((maxVal - val) / maxVal) * ch;
+
+      const muted = getY('--y-muted');
+      const border = getY('--y-border');
+      const cOff = getY('--y-c1');
+      const cGrab = getY('--y-c3');
+      const cShop = getY('--y-c4');
+
+      ctx.font = '12px system-ui, -apple-system, sans-serif';
+      [0, 2000000, 4000000, 6000000].forEach(t => {
+        const y = yOf(t);
+        ctx.strokeStyle = border; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(fmtShort(t), pad.left - 8, y);
+      });
+
+      const step = cw / data.length;
+      const barW = Math.min(step * 0.52, 46);
+      const hitboxes = [];
+
+      data.forEach((d, i) => {
+        const cx = pad.left + step * i + step / 2;
+        const x = cx - barW / 2;
+        const yOff = yOf(d.offline);
+        ctx.fillStyle = cOff;
+        ctx.fillRect(x, yOff, barW, yOf(0) - yOff);
+        if (d.grab > 0) {
+          const yGrab = yOf(d.offline + d.grab);
+          ctx.fillStyle = cGrab;
+          ctx.fillRect(x, yGrab, barW, yOff - yGrab);
+        }
+        if (d.shopee > 0) {
+          const yShop = yOf(d.offline + d.grab + d.shopee);
+          ctx.fillStyle = cShop;
+          ctx.fillRect(x, yShop, barW, Math.max(yOf(d.offline + d.grab) - yShop, 2));
+        }
+        ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillText(fmtShort(d.rev), cx, yOf(d.rev) - 4);
+        ctx.textBaseline = 'top';
+        ctx.fillText(d.label, cx, h - pad.bottom + 8);
+        hitboxes.push({ x: pad.left + step * i, w: step, d });
+      });
+
+      chartMeta.channels = { hitboxes };
+    }
+
+    function drawDonut(canvasId, segments, centerTop, centerSub) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const cx = w / 2, cy = h / 2;
+      const r = Math.min(w, h) * 0.44;
+      const thick = r * 0.36;
+      const total = segments.reduce((s, x) => s + x.val, 0);
+
+      let angle = -Math.PI / 2;
+      segments.forEach(seg => {
+        const sweep = (seg.val / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - thick / 2, angle, angle + sweep);
+        ctx.strokeStyle = getY(seg.colorVar);
+        ctx.lineWidth = thick;
+        ctx.stroke();
+        angle += sweep;
+      });
+
+      ctx.fillStyle = getY('--y-fg');
+      ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(centerTop, cx, centerSub ? cy - 7 : cy);
+      if (centerSub) {
+        ctx.fillStyle = getY('--y-muted');
+        ctx.font = '12px system-ui, -apple-system, sans-serif';
+        ctx.fillText(centerSub, cx, cy + 10);
+      }
+    }
+
+    function drawCostCharts() {
+      drawDonut('chart-cost-donut', COST_GROUPS.map(g => ({ val: g.total, colorVar: g.colorVar })), '26,05 tr', '87 khoản');
+
+      document.getElementById('cost-donut-legend').innerHTML = COST_GROUPS.map(g => `
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-sm mt-0.5 shrink-0" style="background: var(${g.colorVar})"></span>
+            <span class="leading-snug">${g.name}</span>
+          </div>
+          <div class="text-right shrink-0 tabular-nums">
+            <div class="font-bold">${g.pct.toFixed(1).replace('.', ',')}%</div>
+            <div class="y-muted">${fmtShort(g.total)}</div>
+          </div>
+        </div>`).join('');
+
+      const canvas = document.getElementById('chart-cost-monthly');
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const pad = { top: 20, right: 14, bottom: 30, left: 54 };
+      const cw = w - pad.left - pad.right;
+      const ch = h - pad.top - pad.bottom;
+      const maxVal = 6600000;
+      const yOf = val => pad.top + ((maxVal - val) / maxVal) * ch;
+
+      const muted = getY('--y-muted');
+      const border = getY('--y-border');
+      const cols = [getY('--y-c1'), getY('--y-c2'), getY('--y-c3'), getY('--y-c4')];
+
+      ctx.font = '12px system-ui, -apple-system, sans-serif';
+      [0, 2000000, 4000000, 6000000].forEach(t => {
+        const y = yOf(t);
+        ctx.strokeStyle = border; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(fmtShort(t), pad.left - 8, y);
+      });
+
+      const step = cw / MONTHLY.length;
+      const barW = Math.min(step * 0.56, 32);
+      const hitboxes = [];
+
+      MONTHLY.forEach((d, i) => {
+        const cx = pad.left + step * i + step / 2;
+        const x = cx - barW / 2;
+        const parts = [d.cogs, d.sal, d.util, d.eq];
+        let acc = 0;
+        parts.forEach((val, pi) => {
+          if (val <= 0) return;
+          const y1 = yOf(acc), y2 = yOf(acc + val);
+          ctx.fillStyle = cols[pi];
+          ctx.fillRect(x, y2, barW, Math.max(y1 - y2, 1));
+          acc += val;
+        });
+        ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillText(d.label, cx, h - pad.bottom + 8);
+        hitboxes.push({ x: pad.left + step * i, w: step, d });
+      });
+
+      chartMeta.costMonthly = { hitboxes };
+    }
+
+    function drawCustomersChart() {
+      const canvas = document.getElementById('chart-customers');
+      if (!canvas || canvas.offsetParent === null) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const pad = { top: 8, right: 64, bottom: 16, left: 145 };
+      const cw = Math.max(w - pad.left - pad.right, 60);
+      const ch = h - pad.top - pad.bottom;
+      const maxVal = 6200000;
+      const rowH = ch / TOP_CUSTOMERS.length;
+      const barH = Math.min(rowH * 0.62, 18);
+
+      const fg = getY('--y-fg');
+      const muted = getY('--y-muted');
+      const cVip = getY('--y-c4');
+      const cReg = getY('--y-c1');
+      const hitboxes = [];
+
+      ctx.font = '12px system-ui, -apple-system, sans-serif';
+      TOP_CUSTOMERS.forEach((c, i) => {
+        const cy = pad.top + rowH * i + rowH / 2;
+        const bw = (c.rev / maxVal) * cw;
+        ctx.fillStyle = c.vip ? fg : muted;
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        const shortName = c.name.length > 20 ? c.name.slice(0, 19) + '…' : c.name;
+        ctx.fillText(shortName, pad.left - 8, cy);
+
+        ctx.fillStyle = c.vip ? cVip : cReg;
+        ctx.beginPath(); ctx.roundRect(pad.left, cy - barH / 2, Math.max(bw, 3), barH, [0, 4, 4, 0]); ctx.fill();
+
+        ctx.fillStyle = fg; ctx.textAlign = 'left';
+        ctx.fillText(fmtShort(c.rev), pad.left + bw + 6, cy);
+        hitboxes.push({ y: pad.top + rowH * i, h: rowH, c });
+      });
+
+      chartMeta.customers = { hitboxes };
+    }
+
+    function drawAllVisibleCharts() {
+      if (activeTab === 'overview') drawOverviewChart();
+      if (activeTab === 'revenue') {
+        drawChannelsChart();
+        drawDonut('chart-payment', [
+          { val: 17852000, colorVar: '--y-c1' },
+          { val: 8710729, colorVar: '--y-c5' }
+        ], '67,2%', 'CK');
+      }
+      if (activeTab === 'expenses') drawCostCharts();
+      if (activeTab === 'customers') drawCustomersChart();
+    }
+
+    // ==================== TOOLTIPS ====================
+    function attachHover(canvasId, tipId, metaKey, axis, formatHtml) {
+      const canvas = document.getElementById(canvasId);
+      const tip = document.getElementById(tipId);
+      if (!canvas || !tip) return;
+      canvas.addEventListener('mousemove', e => {
+        const meta = chartMeta[metaKey];
+        if (!meta) return;
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = axis === 'x'
+          ? meta.hitboxes.find(b => mx >= b.x && mx <= b.x + b.w)
+          : meta.hitboxes.find(b => my >= b.y && my <= b.y + b.h);
+        if (!hit) { tip.classList.add('hidden'); return; }
+        tip.innerHTML = formatHtml(hit);
+        tip.classList.remove('hidden');
+        const tw = tip.offsetWidth || 200, th = tip.offsetHeight || 90;
+        let left = e.clientX + 14, top = e.clientY - th / 2;
+        if (left + tw > window.innerWidth - 12) left = e.clientX - tw - 14;
+        if (top < 8) top = 8;
+        if (top + th > window.innerHeight - 8) top = window.innerHeight - th - 8;
+        tip.style.left = left + 'px'; tip.style.top = top + 'px';
+      });
+      canvas.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+    }
+
+    // ==================== SIMULATOR ====================
+    function updateSimulator() {
+      const rev12 = Number(document.getElementById('sim-rev12').value);
+      const cogs12 = Number(document.getElementById('sim-cogs12').value);
+      const sal12 = Number(document.getElementById('sim-sal12').value);
+      const elec = Number(document.getElementById('sim-elec').value);
+
+      document.getElementById('sim-rev12-out').textContent = fmtVNDFull(rev12);
+      document.getElementById('sim-cogs12-out').textContent = fmtVNDFull(cogs12);
+      document.getElementById('sim-sal12-out').textContent = fmtVNDFull(sal12);
+      document.getElementById('sim-elec-out').textContent = fmtVNDFull(elec);
+
+      const baseRev = 26562729, baseCostSales = 20497961, baseCostYear = 26053461;
+      const cost12 = cogs12 + sal12 + elec;
+      const net12 = rev12 - cost12;
+      const totalRev = baseRev + rev12;
+      const totalCostYear = baseCostYear + cost12;
+      const netSales = totalRev - (baseCostSales + cost12);
+      const netYear = totalRev - totalCostYear;
+      const marginSales = totalRev > 0 ? (netSales / totalRev * 100) : 0;
+
+      document.getElementById('out-total-rev').textContent = fmtVNDFull(totalRev);
+      document.getElementById('out-total-cost').textContent = fmtVNDFull(totalCostYear);
+
+      const setSigned = (id, val) => {
+        const el = document.getElementById(id);
+        el.textContent = fmtVNDFull(val, true);
+        el.style.color = val >= 0 ? 'var(--y-success)' : 'var(--y-error)';
+      };
+      setSigned('out-net-12', net12);
+      setSigned('out-net-sales', netSales);
+      setSigned('out-net-year', netYear);
+      document.getElementById('out-margin-sales').textContent = marginSales.toFixed(1).replace('.', ',') + '%';
+    }
+
+    function resetSimulator() {
+      document.getElementById('sim-rev12').value = 5700000;
+      document.getElementById('sim-cogs12').value = 2600000;
+      document.getElementById('sim-sal12').value = 1000000;
+      document.getElementById('sim-elec').value = 0;
+      updateSimulator();
+    }
+
+    // ==================== INIT ====================
+    renderQuarterlyTable();
+    renderMonthlyTable();
+    renderChannelsTable();
+    renderProductsTable();
+    renderSuppliersTable();
+    renderCustomersTable();
+    updateSimulator();
+
+    attachHover('chart-overview', 'tip-overview', 'overview', 'x', ({ d }) => `
+      <div class="font-bold mb-1.5">${d.full}</div>
+      <div class="space-y-1 tabular-nums">
+        <div class="flex justify-between gap-4"><span class="y-muted">Doanh thu:</span><span class="font-semibold">${fmtVNDFull(d.rev)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Chi phí:</span><span class="font-semibold">${fmtVNDFull(d.cost)}</span></div>
+        <div class="flex justify-between gap-4 pt-1 border-t y-border"><span class="y-muted">Thu − Chi:</span><span class="font-bold" style="color:${d.net >= 0 ? 'var(--y-success)' : 'var(--y-error)'}">${fmtVNDFull(d.net, true)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Lũy kế cả năm:</span><span class="font-bold" style="color:${d.cum >= 0 ? 'var(--y-success)' : 'var(--y-error)'}">${fmtVNDFull(d.cum, true)}</span></div>
+      </div>`);
+
+    attachHover('chart-channels', 'tip-channels', 'channels', 'x', ({ d }) => `
+      <div class="font-bold mb-1.5">${d.full}</div>
+      <div class="space-y-1 tabular-nums">
+        <div class="flex justify-between gap-4"><span class="y-muted">Offline:</span><span class="font-semibold">${fmtVNDFull(d.offline)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Grab:</span><span class="font-semibold">${fmtVNDFull(d.grab)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Shopee:</span><span class="font-semibold">${fmtVNDFull(d.shopee)}</span></div>
+        <div class="flex justify-between gap-4 pt-1 border-t y-border font-bold"><span>Tổng DT:</span><span>${fmtVNDFull(d.rev)}</span></div>
+      </div>`);
+
+    attachHover('chart-cost-monthly', 'tip-cost-monthly', 'costMonthly', 'x', ({ d }) => `
+      <div class="font-bold mb-1.5">${d.full}</div>
+      <div class="space-y-1 tabular-nums">
+        <div class="flex justify-between gap-4"><span class="y-muted">Giá vốn NVL:</span><span>${fmtVNDFull(d.cogs)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Lương NV:</span><span>${fmtVNDFull(d.sal)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Điện & Nước:</span><span>${fmtVNDFull(d.util)}</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Thiết bị & Khác:</span><span>${fmtVNDFull(d.eq)}</span></div>
+        <div class="flex justify-between gap-4 pt-1 border-t y-border font-bold"><span>Tổng chi phí:</span><span>${fmtVNDFull(d.cost)}</span></div>
+      </div>`);
+
+    attachHover('chart-customers', 'tip-customers', 'customers', 'y', ({ c }) => `
+      <div class="font-bold mb-1">#${c.rank} · ${c.name}</div>
+      <div class="space-y-1 tabular-nums">
+        <div class="flex justify-between gap-4"><span class="y-muted">Doanh thu:</span><span class="font-bold">${fmtVNDFull(c.rev)} (${c.pct.toFixed(1).replace('.', ',')}%)</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">Số dòng GD:</span><span>${c.tx} lượt</span></div>
+        <div class="flex justify-between gap-4"><span class="y-muted">TB / dòng GD:</span><span>${fmtVNDFull(c.avg)}</span></div>
+      </div>`);
+
+    window.addEventListener('resize', drawAllVisibleCharts);
+    window.addEventListener('themechange', syncHostTheme);
+    syncHostTheme();
+  </script>
+</body>
+</html>
